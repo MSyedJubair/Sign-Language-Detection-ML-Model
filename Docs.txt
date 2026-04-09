@@ -1,0 +1,24 @@
+So I got some dataset - 
+
+first one is static mediapipe landmarks
+https://www.kaggle.com/datasets/granthgaurav/asl-mediapipe-converted-dataset
+
+second one is
+https://dxli94.github.io/WLASL/
+
+idk about the second one yet. It contains video for sign languages
+
+The process is pretty simple - 
+Take image => Run through mediapipe => take the landmarked picture => feed in the AI model => get the predicted results
+
+so my first target is buliding the static one. Then I can shift torward the second process. 
+
+For the second method I need to use a Long-Shot-Term-Memory model where I can feed a sequence of frames that contains landmarks. 
+
+----------
+I've studied opencv and mediapipe pretty much. Basically it just outpush landmarks where it think the predicted positions are. 
+
+So I kind of created a program that detects hand. Now its time for the model training phase 
+
+---------
+So I kinda made the program running. But its very weak. My plan is to change the dataset. Also compare it with the landmarked picture. Then use a Graph Neural Network. 

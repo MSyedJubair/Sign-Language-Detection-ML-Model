@@ -1,0 +1,5 @@
+so this part is pretty straightforward. 
+
+Take voice input => modify it (basically removing filler words - am, is, are, was, were) => use it to match with sign language pics
+
+for realtime voice input I got two best free options -> faster-whisper and RealtimeSTT(which is built on top of faster-whisper)
