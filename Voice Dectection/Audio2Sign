@@ -1,0 +1,38 @@
+import os
+import cv2 # Ensure you have opencv-python installed
+
+def show_alphabet_sign(text):
+    # 1. Clean the text (remove punctuation and make lowercase)
+    clean_text = "".join(filter(str.isalnum, text)).lower()
+    
+    for letter in clean_text:
+        # 2. Define the path to your image/video
+        # Change '.jpg' to '.mp4' if you are using videos
+        file_path = f"alphabets/{letter}.jpg" 
+        
+        if os.path.exists(file_path):
+            print(f"Showing sign for: {letter}")
+            
+            # 3. Display the file
+            img = cv2.imread(file_path)
+            if img is not None:
+                cv2.imshow("Sign Language Output", img)
+                
+                # Wait for 500ms (0.5 seconds) per letter so the user can read it
+                if cv2.waitKey(500) & 0xFF == ord('q'):
+                    break
+            else:
+                print(f"Failed to load image: {file_path}")
+        else:
+            print(f"File not found: {file_path}")
+            
+    # Optional: Clear the window after a word is finished
+    # cv2.destroyAllWindows()
+
+# --- Inside your process_audio loop ---
+if is_speech(chunk):
+    segments, _ = model.transcribe(chunk, language="en", beam_size=1)
+    for segment in segments:
+        if segment.text.strip():
+            print(f"📝 {segment.text}")
+            show_alphabet_sign(segment.text)

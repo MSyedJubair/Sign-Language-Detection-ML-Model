@@ -22,3 +22,5 @@ So I kind of created a program that detects hand. Now its time for the model tra
 
 ---------
 So I kinda made the program running. But its very weak. My plan is to change the dataset. Also compare it with the landmarked picture. Then use a Graph Neural Network. 
+
+https://colab.research.google.com/drive/112D4-OKssdY159PzY-ry1h6VSMwJ5GRk?usp=sharing
